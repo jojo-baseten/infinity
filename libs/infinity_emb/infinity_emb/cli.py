@@ -278,6 +278,10 @@ if CHECK_TYPER.is_available:
             **_construct("onnx_do_not_prefer_quantized"),
             help="Do not use quantized onnx models by default if available",
         ),
+        embedding_no_normalize: list[bool] = typer.Option(
+            **_construct("embedding_no_normalize"),
+            help="Disable L2 normalization of embeddings.",
+        ),
     ):
         """Infinity API ♾️  cli v2. MIT License. Copyright (c) 2023-now Michael Feil \n
         \n
@@ -319,6 +323,7 @@ if CHECK_TYPER.is_available:
         proxy_root_path, str: optional Proxy prefix for the application. See: https://fastapi.tiangolo.com/advanced/behind-a-proxy/
         onnx_disable_optimize, bool: disable onnx optimization
         onnx_do_not_prefer_quantized, bool: do not prefer quantized onnx model if its available
+        embedding_no_normalize, bool: disable L2 normalization of embeddings.
         """
         logger.setLevel(log_level.to_int())
         device_id_typed = [DeviceID(d) for d in typer_option_resolve(device_id)]
@@ -341,7 +346,8 @@ if CHECK_TYPER.is_available:
             bettertransformer=bettertransformer,
             served_model_name=served_model_name,
             onnx_disable_optimize=onnx_disable_optimize,
-            onnx_do_not_prefer_quantized=onnx_do_not_prefer_quantized
+            onnx_do_not_prefer_quantized=onnx_do_not_prefer_quantized,
+            embedding_no_normalize=embedding_no_normalize,
         )
 
         engine_args = []

@@ -271,4 +271,12 @@ class __Infinity_EnvManager:
         return self._to_bool_multiple(
             self._optional_infinity_var_multiple("onnx_do_not_prefer_quantized", default=["false"])
         )
+
+    @cached_property
+    def embedding_no_normalize(self):
+        return self._to_bool_multiple(
+            self._optional_infinity_var_multiple(
+                "embedding_no_normalize", default=["false"]
+            )
+        )
 MANAGER = __Infinity_EnvManager()

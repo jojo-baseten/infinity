@@ -70,6 +70,7 @@ class EngineArgs:
     served_model_name: str = MANAGER.served_model_name[0]
     onnx_disable_optimize: bool = MANAGER.onnx_disable_optimize[0]
     onnx_do_not_prefer_quantized: bool = MANAGER.onnx_do_not_prefer_quantized[0]
+    embedding_no_normalize: bool = MANAGER.embedding_no_normalize[0]
 
     _loading_strategy: Optional[LoadingStrategy] = None
 

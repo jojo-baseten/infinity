@@ -218,8 +218,9 @@ class TIMM(BaseTIMM):
     @quant_embedding_decorator()
     def encode_post(self, out_features) -> list[float]:
         text_embeds, image_embeds, type_is_img = out_features
-        text_embeds = self._normalize_cpu(text_embeds, normalize=not self.is_colipali)
-        image_embeds = self._normalize_cpu(image_embeds, normalize=not self.is_colipali)
+        should_normalize = not self.is_colipali and not self.engine_args.embedding_no_normalize
+        text_embeds = self._normalize_cpu(text_embeds, normalize=should_normalize)
+        image_embeds = self._normalize_cpu(image_embeds, normalize=should_normalize)
 
         embeddings = list(next(image_embeds if is_img else text_embeds) for is_img in type_is_img)
         return embeddings
